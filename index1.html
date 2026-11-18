@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Чайхана «Шёлковый путь» — восточное гостеприимство, блюда из тандыра и традиционный плов.">
+  <meta name="theme-color" content="#f3eadb">
+  <title>Шёлковый путь — чайхана восточной кухни</title>
+  <style>
+    :root {
+      --granate: #7b2035;
+      --granate-dark: #591727;
+      --sand: #f3eadb;
+      --sand-light: #fbf7f0;
+      --sand-deep: #e6d5bd;
+      --brown: #38271f;
+      --brown-soft: #71584a;
+      --gold: #c59a62;
+      --white: #fffdf9;
+      --shadow: 0 18px 50px rgba(56, 39, 31, .11);
+      --radius: 22px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--brown);
+      background: var(--sand-light);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--granate); font-size: .76rem; font-weight: 800;
+      letter-spacing: .19em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    .section-heading { max-width: 650px; margin: 0 auto 46px; text-align: center; }
+    .section-heading h2 {
+      margin: 12px 0 12px; font: 500 clamp(2.1rem, 4vw, 3.4rem)/1.12 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .section-heading p { margin: 0; color: var(--brown-soft); }
+
+    /* Header */
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 20;
+      background: rgba(251, 247, 240, .82);
+      border-bottom: 1px solid rgba(123, 32, 53, .09);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    }
+    .nav-wrap { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      color: var(--sand-light); background: var(--granate); border-radius: 50%;
+      font: 1.35rem var(--serif); box-shadow: 0 5px 15px rgba(123, 32, 53, .2);
+    }
+    .brand-name { font: 600 1.12rem/1.1 var(--serif); letter-spacing: .015em; }
+    .brand-name small { display: block; margin-top: 4px; color: var(--brown-soft); font: 700 .57rem var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 32px); }
+    .nav-links a { color: #59463c; font-size: .88rem; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--granate); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 0; border-radius: 999px; padding: 13px 22px;
+      color: white; background: var(--granate); font-weight: 700; cursor: pointer;
+      box-shadow: 0 9px 22px rgba(123, 32, 53, .2); transition: .25s ease;
+    }
+    .nav-cta { padding: 11px 18px; font-size: .84rem; white-space: nowrap; }
+    .nav-cta:hover, .button:hover { background: var(--granate-dark); transform: translateY(-2px); box-shadow: 0 13px 26px rgba(123, 32, 53, .26); }
+
+    /* Hero */
+    .hero {
+      min-height: 760px; min-height: min(850px, 100svh);
+      display: flex; align-items: center; position: relative; overflow: hidden;
+      padding: 145px 0 90px;
+      background:
+        radial-gradient(ellipse at 78% 42%, rgba(197,154,98,.32), transparent 31%),
+        radial-gradient(ellipse at 87% 78%, rgba(123,32,53,.18), transparent 28%),
+        linear-gradient(115deg, #f4eadb 0%, #ead8c0 52%, #d8b994 100%);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; pointer-events: none; border: 1px solid rgba(123,32,53,.17);
+      border-radius: 50%;
+    }
+    .hero::before { width: 570px; height: 570px; right: -95px; top: 95px; }
+    .hero::after { width: 450px; height: 450px; right: -35px; top: 155px; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 42px; position: relative; z-index: 1; }
+    .hero-copy { max-width: 640px; }
+    .hero-kicker { color: var(--granate); font-size: .78rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .hero h1 { margin: 19px 0 22px; font: 500 clamp(3.2rem, 6.2vw, 5.7rem)/.99 var(--serif); letter-spacing: -.055em; }
+    .hero h1 span { color: var(--granate); font-style: italic; }
+    .hero-copy > p { max-width: 510px; margin: 0 0 30px; color: #655044; font-size: 1.08rem; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; color: var(--brown); font-weight: 700; }
+    .text-link span { color: var(--granate); font-size: 1.2rem; transition: transform .2s; }
+    .text-link:hover span { transform: translateX(4px); }
+    .hero-note { margin-top: 54px; display: flex; align-items: center; gap: 15px; color: #725d4e; font-size: .84rem; }
+    .hero-note strong { color: var(--brown); }
+    .note-line { width: 42px; height: 1px; background: var(--gold); }
+    .hero-art { min-height: 480px; display: grid; place-items: center; position: relative; }
+    .hero-plate {
+      width: min(420px, 90%); aspect-ratio: 1; position: relative; display: grid; place-items: center;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,.7);
+      background: radial-gradient(circle, #f8edda 0 43%, #cba77d 44% 46%, #f8edda 47% 54%, #9b6a4b 55% 56%, #e8d2b4 57% 68%, rgba(123,32,53,.12) 69% 70%, transparent 71%);
+      box-shadow: 0 35px 65px rgba(82, 49, 29, .2);
+    }
+    .hero-plate::before {
+      content: "✦  ✧  ✦  ✧  ✦  ✧"; position: absolute; inset: 9%;
+      border: 1px dashed rgba(123,32,53,.45); border-radius: 50%;
+      display: grid; place-items: start center; padding-top: 8%; color: var(--granate); letter-spacing: .8em;
+    }
+    .hero-food {
+      width: 63%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 40% 35%, #f4cf7a, #b96a32 58%, #733a25 78%);
+      box-shadow: inset 0 0 0 12px rgba(255,239,202,.35), 0 12px 25px rgba(70,35,17,.25);
+      font-size: clamp(5rem, 10vw, 8rem);
+    }
+    .floating-tag {
+      position: absolute; right: 0; bottom: 55px; padding: 15px 19px;
+      border: 1px solid rgba(255,255,255,.65); border-radius: 16px;
+      background: rgba(255,253,249,.78); backdrop-filter: blur(10px);
+      box-shadow: var(--shadow); font: 1rem var(--serif);
+    }
+    .floating-tag small { display: block; color: var(--brown-soft); font: .68rem var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+
+    /* About */
+    section { padding: 105px 0; }
+    .about { background: var(--sand-light); }
+    .about-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 78px; align-items: center; }
+    .about-visual {
+      min-height: 480px; position: relative; overflow: hidden; border-radius: 48% 48% 20px 20px;
+      background: linear-gradient(145deg, rgba(123,32,53,.2), transparent 48%), linear-gradient(35deg, #68432f, #c69c6c 48%, #ead7b7);
+      box-shadow: var(--shadow);
+    }
+    .about-visual::before {
+      content: ""; position: absolute; inset: 9% 12% 0; border: 1px solid rgba(255,245,224,.65);
+      border-bottom: 0; border-radius: 48% 48% 0 0;
+      background: repeating-linear-gradient(90deg, transparent 0 28px, rgba(255,245,224,.12) 29px 30px);
+    }
+    .arch-inner {
+      position: absolute; inset: 22% 22% 0; border-radius: 48% 48% 0 0;
+      background: linear-gradient(160deg, #8d4d36, #3d2922 75%);
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      color: #f5e2c3; text-align: center; box-shadow: inset 0 0 45px rgba(0,0,0,.25);
+    }
+    .arch-inner .emoji { font-size: 5rem; filter: drop-shadow(0 12px 10px rgba(0,0,0,.2)); }
+    .arch-inner span { margin-top: 12px; font: italic 1.35rem var(--serif); }
+    .visual-caption {
+      position: absolute; left: 22px; bottom: 22px; padding: 12px 16px;
+      color: var(--brown); background: var(--sand-light); border-radius: 12px;
+      font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .about-copy h2 { margin: 14px 0 20px; font: 500 clamp(2.3rem, 4vw, 3.55rem)/1.08 var(--serif); letter-spacing: -.04em; }
+    .about-copy p { color: var(--brown-soft); }
+    .about-copy .lead { color: var(--brown); font: 1.2rem/1.6 var(--serif); }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; }
+    .about-point { padding-top: 15px; border-top: 1px solid var(--sand-deep); }
+    .about-point strong { display: block; color: var(--granate); font: 1.2rem var(--serif); }
+    .about-point span { color: var(--brown-soft); font-size: .82rem; }
+
+    /* Menu */
+    .menu { background: #eee2d0; position: relative; overflow: hidden; }
+    .menu::before { content: "✦"; position: absolute; top: 30px; right: 7%; color: rgba(123,32,53,.09); font-size: 12rem; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; position: relative; }
+    .dish-card {
+      overflow: hidden; border-radius: var(--radius); background: var(--white);
+      box-shadow: 0 8px 28px rgba(56,39,31,.07); transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .dish-card:hover { transform: translateY(-8px) scale(1.015); box-shadow: 0 20px 42px rgba(56,39,31,.15); }
+    .dish-art {
+      height: 205px; display: grid; place-items: center; position: relative; overflow: hidden;
+      background: var(--dish-bg, linear-gradient(135deg,#b78b62,#e8cda5));
+    }
+    .dish-art::before, .dish-art::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.38); border-radius: 50%; }
+    .dish-art::before { width: 190px; height: 190px; }
+    .dish-art::after { width: 150px; height: 150px; }
+    .dish-emoji { z-index: 1; font-size: 5.1rem; filter: drop-shadow(0 12px 8px rgba(55,32,18,.2)); transition: transform .35s; }
+    .dish-card:hover .dish-emoji { transform: scale(1.12) rotate(-4deg); }
+    .dish-number { position: absolute; top: 15px; left: 17px; color: rgba(255,255,255,.8); font: italic 1rem var(--serif); }
+    .dish-content { padding: 22px 23px 24px; }
+    .dish-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .dish-top h3 { margin: 0; font: 1.28rem/1.2 var(--serif); }
+    .price { color: var(--granate); font-weight: 800; white-space: nowrap; }
+    .dish-content p { min-height: 50px; margin: 12px 0 0; color: var(--brown-soft); font-size: .88rem; }
+
+    /* Benefits */
+    .benefits { background: var(--sand-light); }
+    .benefit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .benefit-card {
+      padding: 29px 23px; border: 1px solid #eadfce; border-radius: 18px;
+      background: rgba(255,255,255,.55); transition: .25s;
+    }
+    .benefit-card:hover { transform: translateY(-5px); border-color: #d8b994; box-shadow: var(--shadow); }
+    .benefit-icon {
+      width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 22px;
+      color: var(--granate); background: #f1e3d5; border-radius: 16px; font-size: 1.65rem;
+    }
+    .benefit-card h3 { margin: 0 0 9px; font: 1.25rem var(--serif); }
+    .benefit-card p { margin: 0; color: var(--brown-soft); font-size: .87rem; }
+
+    /* Contact */
+    .contact { background: #38271f; color: #f9f0e4; position: relative; overflow: hidden; }
+    .contact::before { content: ""; position: absolute; width: 520px; height: 520px; right: -180px; top: -180px; border: 1px solid rgba(197,154,98,.25); border-radius: 50%; box-shadow: 0 0 0 45px rgba(197,154,98,.035), 0 0 0 90px rgba(197,154,98,.025); }
+    .contact .eyebrow { color: #d8b27e; }
+    .contact .section-heading h2 { color: #fff8ee; }
+    .contact .section-heading p { color: #c7b5a3; }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; position: relative; z-index: 1; }
+    .contact-info h3 { margin: 0 0 24px; font: 1.65rem var(--serif); }
+    .info-item { display: flex; gap: 15px; margin: 0 0 23px; }
+    .info-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; color: #e4c08e; background: rgba(255,255,255,.08); border-radius: 13px; }
+    .info-item small { display: block; margin-bottom: 3px; color: #c2a991; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .info-item strong, .info-item a { color: #fff8ee; font-weight: 600; }
+    .contact-note { margin-top: 35px; padding: 18px 20px; border-left: 2px solid var(--gold); color: #c7b5a3; background: rgba(255,255,255,.045); font: italic 1.05rem/1.55 var(--serif); }
+    .booking-form { padding: 34px; color: var(--brown); background: var(--sand-light); border-radius: 22px; box-shadow: 0 25px 55px rgba(0,0,0,.18); }
+    .booking-form h3 { margin: 0 0 7px; font: 1.8rem var(--serif); }
+    .booking-form > p { margin: 0 0 25px; color: var(--brown-soft); font-size: .88rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #5f493d; font-size: .78rem; font-weight: 800; }
+    .field input, .field textarea {
+      width: 100%; min-width: 0; padding: 13px 14px; outline: none;
+      color: var(--brown); background: white; border: 1px solid #e6d9c8; border-radius: 10px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--granate); box-shadow: 0 0 0 3px rgba(123,32,53,.09); }
+    .field textarea { min-height: 90px; resize: vertical; }
+    .booking-form .button { width: 100%; margin-top: 20px; }
+    .form-hint { margin: 12px 0 0; color: #887568; font-size: .72rem; text-align: center; }
+
+    /* Footer */
+    footer { padding: 28px 0; color: #d6c4b1; background: #2c1e19; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-copy { font-size: .78rem; }
+    .socials { display: flex; align-items: center; gap: 10px; }
+    .socials a {
+      width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%; color: #f4e8d8; font-size: .8rem; font-weight: 800; transition: .2s;
+    }
+    .socials a:hover { color: white; background: var(--granate); border-color: var(--granate); }
+
+    @media (max-width: 980px) {
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: .8rem; }
+      .nav-cta { display: none; }
+      .hero-grid { grid-template-columns: 1fr .8fr; gap: 10px; }
+      .hero-art { min-height: 390px; }
+      .about-grid { gap: 42px; }
+      .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { gap: 35px; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 36px, 560px); }
+      html { scroll-padding-top: 115px; }
+      .nav-wrap { min-height: 72px; flex-wrap: wrap; gap: 0; padding: 12px 0 9px; }
+      .brand-mark { width: 37px; height: 37px; }
+      .brand-name { font-size: 1rem; }
+      .nav-links { width: 100%; overflow-x: auto; gap: 23px; padding: 10px 1px 3px; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { flex: 0 0 auto; font-size: .78rem; }
+      .hero { min-height: auto; padding: 165px 0 65px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { max-width: 560px; font-size: clamp(3rem, 12vw, 4.8rem); }
+      .hero-copy > p { font-size: 1rem; }
+      .hero-note { margin-top: 35px; }
+      .hero-art { min-height: 340px; margin-top: 12px; }
+      .hero-plate { width: min(330px, 78vw); }
+      .floating-tag { right: 3%; bottom: 20px; }
+      section { padding: 75px 0; }
+      .section-heading { margin-bottom: 34px; }
+      .about-grid { grid-template-columns: 1fr; gap: 38px; }
+      .about-visual { min-height: 390px; max-width: 460px; width: 100%; margin: 0 auto; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+      .dish-art { height: 160px; }
+      .dish-emoji { font-size: 4rem; }
+      .dish-content { padding: 17px; }
+      .dish-top { display: block; }
+      .dish-top h3 { min-height: 46px; font-size: 1.12rem; }
+      .price { display: inline-block; margin-top: 8px; }
+      .dish-content p { min-height: 75px; font-size: .81rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 38px; }
+      .booking-form { padding: 27px 22px; }
+    }
+    @media (max-width: 430px) {
+      .container { width: calc(100% - 30px); }
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: 15px; }
+      .hero-art { min-height: 290px; }
+      .hero-plate { width: 270px; }
+      .about-points { gap: 12px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .dish-art { height: 190px; }
+      .dish-top { display: flex; }
+      .dish-top h3 { min-height: 0; }
+      .price { margin-top: 0; }
+      .dish-content p { min-height: 0; }
+      .benefit-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Шёлковый путь — на главную">
+        <span class="brand-mark">Ш</span>
+        <span class="brand-name">Шёлковый путь<small>чайхана восточной кухни</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#about">О нас</a>
+        <a href="#menu">Меню</a>
+        <a href="#benefits">Преимущества</a>
+        <a href="#offers">Акции</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="nav-cta" href="#contacts">Забронировать <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">Восток начинается здесь</div>
+          <h1>Вкус восточных традиций <span>в каждом мгновении</span></h1>
+          <p>Место, где ароматный плов готовится по семейным рецептам, хлеб выходит из жаркого тандыра, а каждый гость становится частью большой восточной истории.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contacts">Забронировать стол <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#menu">Открыть меню <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-note"><span class="note-line"></span><span><strong>Тепло традиций.</strong> Искреннее гостеприимство каждый день.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Декоративная иллюстрация восточного блюда">
+          <div class="hero-plate"><div class="hero-food" aria-hidden="true">🍛</div></div>
+          <div class="floating-tag"><small>Приготовлено с душой</small>Вкус, который объединяет</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-visual" role="img" aria-label="Стилизованная восточная арка и тандыр">
+          <div class="arch-inner"><div class="emoji" aria-hidden="true">🏺</div><span>Секрет — в традициях</span></div>
+          <div class="visual-caption">Восточное гостеприимство</div>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">Наша история</span>
+          <h2>Традиции, которые хочется разделить</h2>
+          <p class="lead">«Шёлковый путь» — это встреча восточной щедрости и современного комфорта.</p>
+          <p>Мы создали пространство, где можно замедлиться, собраться с близкими и почувствовать настоящее тепло гостеприимства. Мягкий свет, уютные диваны и детали восточного декора создают атмосферу, в которой каждый чувствует себя желанным гостем.</p>
+          <p>В сердце нашей кухни — дровяной тандыр и рецепты, бережно передаваемые из поколения в поколение. Наш плов томится неспешно, раскрывая богатство специй и вкус качественных продуктов.</p>
+          <div class="about-points">
+            <div class="about-point"><strong>Живой огонь</strong><span>Блюда из дровяного тандыра</span></div>
+            <div class="about-point"><strong>Семейные рецепты</strong><span>Вкус настоящих традиций</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Из нашей кухни</span>
+          <h2>Меню с восточным характером</h2>
+          <p>Любимые блюда, приготовленные с уважением к традициям и вниманием к каждой детали.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="dish-card">
+            <div class="dish-art" style="--dish-bg:linear-gradient(135deg,#9e603c,#e9bd76)"><span class="dish-number">01</span><span class="dish-emoji" aria-hidden="true">🍛</span></div>
+            <div class="dish-content"><div class="dish-top"><h3>Свадебный плов</h3><span class="price">690 ₽</span></div><p>Рассыпчатый рис, нежная говядина, морковь, нут и ароматные восточные специи.</p></div>
+          </article>
+          <article class="dish-card">
+            <div class="dish-art" style="--dish-bg:linear-gradient(135deg,#b9a17e,#e9d7b7)"><span class="dish-number">02</span><span class="dish-emoji" aria-hidden="true">🥟</span></div>
+            <div class="dish-content"><div class="dish-top"><h3>Манты с рубленой говядиной</h3><span class="price">520 ₽</span></div><p>Тонкое тесто, сочная начинка из рубленого мяса и лука, приготовленные на пару.</p></div>
+          </article>
+          <article class="dish-card">
+            <div class="dish-art" style="--dish-bg:linear-gradient(135deg,#75402d,#d58c54)"><span class="dish-number">03</span><span class="dish-emoji" aria-hidden="true">🍢</span></div>
+            <div class="dish-content"><div class="dish-top"><h3>Шашлык из ягнёнка</h3><span class="price">890 ₽</span></div><p>Мягкое мясо с дымком, приготовленное на углях и поданное со свежими овощами.</p></div>
+          </article>
+          <article class="dish-card">
+            <div class="dish-art" style="--dish-bg:linear-gradient(135deg,#9b784b,#e4c58c)"><span class="dish-number">04</span><span class="dish-emoji" aria-hidden="true">🍲</span></div>
+            <div class="dish-content"><div class="dish-top"><h3>Шурпа</h3><span class="price">490 ₽</span></div><p>Наваристый бульон, нежное мясо, крупные овощи и душистая зелень.</p></div>
+          </article>
+          <article class="dish-card">
+            <div class="dish-art" style="--dish-bg:linear-gradient(135deg,#a94f35,#edb77a)"><span class="dish-number">05</span><span class="dish-emoji" aria-hidden="true">🥮</span></div>
+            <div class="dish-content"><div class="dish-top"><h3>Самса из тандыра</h3><span class="price">190 ₽</span></div><p>Румяное слоёное тесто, сочная мясная начинка и аппетитная корочка.</p></div>
+          </article>
+          <article class="dish-card">
+            <div class="dish-art" style="--dish-bg:linear-gradient(135deg,#9b6237,#e7c38e)"><span class="dish-number">06</span><span class="dish-emoji" aria-hidden="true">🍯</span></div>
+            <div class="dish-content"><div class="dish-top"><h3>Пахлава</h3><span class="price">320 ₽</span></div><p>Нежные слои теста с орехами, мёдом и тонким ароматом восточных пряностей.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" id="benefits">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Почему выбирают нас</span>
+          <h2>Больше, чем просто ужин</h2>
+          <p>Продумали детали, чтобы ваш отдых был по-настоящему приятным.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-card"><div class="benefit-icon" aria-hidden="true">♨</div><h3>Собственный тандыр</h3><p>Готовим лепёшки и самсу в настоящем дровяном тандыре.</p></article>
+          <article class="benefit-card"><div class="benefit-icon" aria-hidden="true">✧</div><h3>Халяль-продукты</h3><p>Внимательно выбираем ингредиенты и следим за качеством продуктов.</p></article>
+          <article class="benefit-card"><div class="benefit-icon" aria-hidden="true">♫</div><h3>Живая музыка</h3><p>Вечера с мелодиями Востока в особенные дни и по выходным.</p></article>
+          <article class="benefit-card"><div class="benefit-icon" aria-hidden="true">☼</div><h3>Детская комната</h3><p>Уютное пространство, где маленьким гостям тоже будет интересно.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacts">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Будем рады встрече</span>
+          <h2>Ваш стол уже ждёт</h2>
+          <p>Планируете семейный ужин или особенный вечер? Свяжитесь с нами или оставьте заявку.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3>Загляните в гости</h3>
+            <div class="info-item"><span class="info-icon" aria-hidden="true">⌖</span><div><small>Адрес</small><strong>ул. Восточная, 12, ваш город</strong></div></div>
+            <div class="info-item"><span class="info-icon" aria-hidden="true">◷</span><div><small>Режим работы</small><strong>Ежедневно: 11:00–23:00</strong></div></div>
+            <div class="info-item"><span class="info-icon" aria-hidden="true">☎</span><div><small>Телефон</small><a href="tel:+79990000000">+7 (999) 000-00-00</a></div></div>
+            <div class="contact-note">«Гость в доме — радость в доме». Мы приготовим для вас не только вкусный ужин, но и тёплый приём.</div>
+          </div>
+          <form class="booking-form" action="mailto:hello@example.com" method="post" enctype="text/plain">
+            <h3>Забронировать стол</h3>
+            <p>Оставьте контакты — администратор уточнит детали бронирования.</p>
+            <div class="form-grid">
+              <div class="field"><label for="name">Ваше имя</label><input id="name" name="Имя" type="text" placeholder="Как к вам обращаться?" autocomplete="name" required></div>
+              <div class="field"><label for="phone">Телефон</label><input id="phone" name="Телефон" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required></div>
+              <div class="field"><label for="date">Дата</label><input id="date" name="Дата" type="date" required></div>
+              <div class="field"><label for="guests">Количество гостей</label><input id="guests" name="Гостей" type="number" min="1" max="20" value="2" required></div>
+              <div class="field full"><label for="message">Пожелания</label><textarea id="message" name="Пожелания" placeholder="Время, детский стульчик или особые пожелания"></textarea></div>
+            </div>
+            <button class="button" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
+            <p class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку указанных данных для связи по бронированию.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="offers">
+    <div class="container footer-row">
+      <div class="footer-copy">© 2026 «Шёлковый путь». Восточное гостеприимство каждый день.</div>
+      <div class="socials" aria-label="Социальные сети">
+        <a href="https://vk.com/" aria-label="ВКонтакте">VK</a>
+        <a href="https://t.me/" aria-label="Telegram">TG</a>
+        <a href="https://www.youtube.com/" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
