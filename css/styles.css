@@ -71,8 +71,16 @@ footer :focus-visible { outline-color: var(--gold); }
 .brand-name { font: 600 1.12rem/1.1 var(--serif); letter-spacing: .015em; }
 .brand-name small { display: block; margin-top: 4px; color: var(--brown-soft); font: 700 .57rem var(--sans); letter-spacing: .2em; text-transform: uppercase; }
 .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 32px); }
-.nav-links a { color: #59463c; font-size: .88rem; font-weight: 600; transition: color .2s; }
-.nav-links a:hover { color: var(--granate); }
+.nav-links a { position: relative; color: #59463c; font-size: .88rem; font-weight: 600; transition: color .2s; }
+.nav-links a:hover,
+.nav-links a.is-active { color: var(--granate); }
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px;
+  border-radius: 2px; background: var(--granate);
+  transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+}
+.nav-links a:hover::after,
+.nav-links a.is-active::after { transform: scaleX(1); }
 .nav-cta, .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   border: 0; border-radius: 999px; padding: 13px 22px;
@@ -283,6 +291,23 @@ footer { padding: 28px 0; color: #d6c4b1; background: #2c1e19; }
 }
 .socials a:hover { color: white; background: var(--granate); border-color: var(--granate); }
 
+/* Появление блоков при скролле (класс .reveal добавляет JS) */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .65s ease, transform .65s cubic-bezier(.22,.61,.36,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Кнопка «Наверх» */
+.to-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 30;
+  width: 48px; height: 48px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: 50%; color: white; background: var(--granate);
+  font-size: 1.15rem; line-height: 1; cursor: pointer;
+  box-shadow: 0 12px 26px rgba(123, 32, 53, .32);
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s ease, background .2s ease;
+}
+.to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--granate-dark); transform: translateY(-3px); }
+
 @media (max-width: 980px) {
   .nav-links { gap: 15px; }
   .nav-links a { font-size: .8rem; }
@@ -311,6 +336,9 @@ footer { padding: 28px 0; color: #d6c4b1; background: #2c1e19; }
   .site-header.nav-open .nav-links { display: flex; }
   .nav-links a { padding: 13px 24px; font-size: .92rem; border-top: 1px solid rgba(123,32,53,.07); }
   .nav-links a:first-child { border-top: 0; }
+  /* В мобильной панели подчёркивание не нужно — активный пункт подсвечиваем фоном */
+  .nav-links a::after { display: none; }
+  .nav-links a.is-active { background: rgba(123,32,53,.07); }
   .hero { min-height: auto; padding: 165px 0 65px; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero h1 { max-width: 560px; font-size: clamp(3rem, 12vw, 4.8rem); }
@@ -350,6 +378,7 @@ footer { padding: 28px 0; color: #d6c4b1; background: #2c1e19; }
   .form-grid { grid-template-columns: 1fr; }
   .field.full { grid-column: auto; }
   .footer-row { align-items: flex-start; flex-direction: column; }
+  .to-top { right: 15px; bottom: 15px; width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
