@@ -20,6 +20,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4 
 
+      - name: Validate HTML
+        run: npx --yes html-validate@latest "**/*.html"
+        
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
